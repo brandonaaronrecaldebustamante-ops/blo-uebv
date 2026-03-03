@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <link rel="icon" href="loguito.ico" type="image/x-icon">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Página principal</title>
+    <meta name="description" content="Mini blog profesional con diseño responsive y estética Cyberpunk/Cian.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+    :root {
+        --accent: #00eeff;
+        --accent-glow: rgba(0, 238, 255, 0.4);
+        --bg-glass: rgba(0, 0, 0, 0.75);
+        --muted: #b199a2;
+        font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+        margin: 0; 
+        background: url('images/625850.jpg') center/cover no-repeat fixed; 
+        color: white; 
+        line-height: 1.5; 
+        backdrop-filter: blur(6px);
+    }
+
+    .container { max-width: 980px; margin: 36px auto; padding: 24px; position: relative; }
+
+    header {
+        display: flex; gap: 18px; align-items: center; margin-bottom: 22px; 
+        background: rgba(0, 238, 255, 0.1); 
+        padding: 18px; border-radius: 14px; 
+        border: 1px solid var(--accent);
+        box-shadow: 0 0 15px var(--accent-glow); 
+        backdrop-filter: blur(12px);
+    }
+    .logo h1 { margin: 0; font-size: 20px; letter-spacing: -0.2px; color: var(--accent); text-shadow: 0 0 8px var(--accent); }
+    .logo p { margin: 0; color: var(--muted); font-size: 11px; }
+    
+    nav { margin-left: auto; display: flex; gap: 14px; }
+    nav a { text-decoration: none; color: white; font-weight: 600; font-size: 13px; transition: 0.3s; }
+    nav a:hover { color: var(--accent); text-shadow: 0 0 5px var(--accent); }
+
+    .user-profile-widget { position: fixed; top: 20px; right: 20px; z-index: 2000; }
+    
+    .user-profile-circle { 
+        display: flex; align-items: center; padding: 6px 15px 6px 8px; 
+        background: rgba(0, 0, 0, 0.8); backdrop-filter: blur(10px); 
+        border-radius: 30px; border: 1px solid var(--accent);
+        box-shadow: 0 0 15px var(--accent-glow); cursor: pointer; transition: 0.3s;
+    }
+    .user-profile-circle:hover { background: rgba(0, 238, 255, 0.2); }
+    .user-profile-circle img { width: 35px; height: 35px; border-radius: 50%; object-fit: cover; margin-right: 10px; border: 2px solid var(--accent); }
+    .user-profile-circle span { color: white; font-weight: 600; font-size: 13px; }
+    
+    .profile-dropdown { 
+        position: absolute; top: 55px; right: 0; width: 240px; 
+        background: rgba(5, 5, 5, 0.98); border: 2px solid var(--accent); 
+        border-radius: 12px; box-shadow: 0 0 25px rgba(0, 238, 255, 0.5); 
+        padding: 20px; display: none; flex-direction: column; align-items: center; 
+        color: #ffffff; backdrop-filter: blur(15px); text-align: center;
+    }
+    .profile-dropdown.open { display: flex; }
+    .profile-dropdown h4 { margin: 10px 0 5px; color: var(--accent); }
+    .profile-dropdown p { font-size: 12px; margin: 4px 0; color: #ccc; }
+    .profile-dropdown button { 
+        margin-top: 15px; width: 100%; padding: 10px; 
+        background: var(--accent); color: black; border: none; 
+        border-radius: 6px; cursor: pointer; font-weight: bold; transition: 0.2s;
+    }
+    .profile-dropdown button:hover { background: white; box-shadow: 0 0 10px white; }
+
+    .hero { display: grid; grid-template-columns: 1fr 320px; gap: 20px; align-items: start; }
+    
+    main, aside {
+        background: var(--bg-glass); 
+        padding: 20px; border-radius: 16px; 
+        border: 2px solid var(--accent); 
+        box-shadow: 0 0 25px rgba(0, 238, 255, 0.2); 
+        backdrop-filter: blur(10px);
+    }
+
+    .card { background: transparent; padding: 10px; }
+    .post-title { font-size: 22px; color: var(--accent); text-shadow: 0 0 5px var(--accent); margin-bottom: 5px; }
+    .meta { color: var(--muted); font-size: 12px; margin-bottom: 15px; }
+
+    .media { 
+        margin: 15px 0; border-radius: 12px; overflow: hidden; 
+        border: 1px solid rgba(0, 238, 255, 0.3); background: #000; 
+    }
+    video, iframe { width: 100%; display: block; border: none; }
+
+    .comment-form-area { 
+        background: rgba(255, 255, 255, 0.03); 
+        padding: 20px; border-radius: 12px; margin: 20px 0; 
+        border: 1px solid var(--accent);
+    }
+    .comment-header { display: flex; align-items: center; margin-bottom: 12px; color: var(--accent); font-weight: 600; }
+    .comment-header img { width: 35px; height: 35px; border-radius: 50%; margin-right: 10px; border: 1px solid var(--accent); }
+    
+    textarea { 
+        width: 100%; min-height: 90px; padding: 12px; border-radius: 10px; 
+        border: 1px solid #333; background: #0a0a0a; color: white; 
+        resize: vertical; font-family: inherit; margin-bottom: 10px;
+    }
+    textarea:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 8px var(--accent-glow); }
+
+    .comment-actions { display: flex; justify-content: space-between; align-items: center; }
+    #publish-btn { 
+        background: var(--accent); color: #000; border: none; 
+        padding: 8px 20px; border-radius: 6px; cursor: pointer; 
+        font-weight: 700; transition: 0.2s; 
+    }
+    #publish-btn:hover { background: #fff; box-shadow: 0 0 15px #fff; }
+
+    .comment-item { 
+        background: rgba(255, 255, 255, 0.05); padding: 15px; border-radius: 10px; 
+        margin-bottom: 12px; border-left: 4px solid var(--accent); color: #eee;
+    }
+
+    .glitch { position: relative; display: inline-block; color: white; font-weight: bold; cursor: help; }
+    .glitch::before, .glitch::after { 
+        content: attr(data-text); position: absolute; top: 0; left: 0; width: 100%; height: 100%; 
+        background: transparent; display: none; 
+    }
+    .glitch:hover::before { 
+        display: block; left: 2px; text-shadow: -2px 0 #ff00c1; 
+        clip: rect(0, 900px, 0, 0); animation: glitch-anim 2s infinite linear alternate-reverse; 
+    }
+    .glitch:hover::after { 
+        display: block; left: -2px; text-shadow: -2px 0 #00fff9; 
+        clip: rect(0, 900px, 0, 0); animation: glitch-anim2 2s infinite linear alternate-reverse; 
+    }
+    
+    @keyframes glitch-anim { 0% { clip: rect(10px, 9999px, 40px, 0); } 100% { clip: rect(70px, 9999px, 90px, 0); } }
+    @keyframes glitch-anim2 { 0% { clip: rect(40px, 9999px, 80px, 0); } 100% { clip: rect(0px, 9999px, 30px, 0); } }
+
+
+@media (max-width: 1024px) {
+    .container { max-width: 95%; margin: 20px auto; }
+    .hero { grid-template-columns: 1fr 280px; gap: 15px; }
+}
+
+@media (max-width: 880px) {
+    .hero { 
+        grid-template-columns: 1fr; 
+    }
+
+    header {
+        flex-direction: column;
+        text-align: center;
+        padding: 15px;
+    }
+
+    nav {
+        margin: 10px 0 0 0;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    nav a {
+        font-size: 12px;
+        background: rgba(255, 255, 255, 0.05);
+        padding: 5px 10px;
+        border-radius: 5px;
+    }
+    aside {
+        order: 2; 
+    }
+
+    main {
+        order: 1;
+    }
+
+    .logo h1 { font-size: 17px; }
+    .post-title { font-size: 19px; }
+
+    .user-profile-circle span {
+        display: none;
+    }
+    
+    .user-profile-widget {
+        top: 10px;
+        right: 10px;
+    }
+
+    .media video, .media iframe {
+        width: 100% !important;
+        height: auto !important;
+        aspect-ratio: 16 / 9;
+    }
+
+    .comment-form-area { padding: 12px; }
+}
+
+@media (max-width: 480px) {
+    .container { padding: 10px; }
+    header { padding: 10px; }
+    .logo p { font-size: 10px; }
+    .profile-dropdown { width: 180px; right: -5px; }
+}</style>
+</head>
+<body>
+
+<div class="user-profile-widget" id="user-widget-container">
+    <div class="user-profile-circle" onclick="toggleProfileDropdown(event)">
+        <img id="widget-profile-pic" src="images/porfile/default.jpg" alt="Profile">
+        <span id="widget-username">CARGANDO...</span>
+    </div>
+    <div class="profile-dropdown" id="profile-dropdown">
+        <img id="dropdown-pic" src="images/porfile/default.jpg" alt="Profile" style="width: 70px; height: 70px; border-radius: 50%; border: 2px solid var(--accent); object-fit: cover;">
+        <h4 id="dropdown-username-full">Usuario</h4>
+        <p id="dropdown-email">correo@ejemplo.com</p>
+        <p style="font-size: 11px; margin-top: 8px;">Contraseña: <span style="color:var(--accent); letter-spacing: 2px;">••••••••</span></p>
+        <button onclick="logout()">CERRAR SESIÓN</button>
+    </div>
+</div>
+
+<div class="container">
+    <header>
+        <div class="logo">
+            <h1>| U.E.B.V - Inicio</h1>
+            <p>Bachillerato Técnico en Informática · Sección Vespertina</p>
+        </div>
+        <nav>
+            <a href="menu.html" onclick="handleNavigation(this.href, event)" style="text-decoration:none; color:#ffffff;">-Menú-</a>
+            <a href="plandstudio.html" onclick="handleNavigation(this.href, event)" style="text-decoration:none; color:#ffffff;">-Plan de estudio-</a>
+            <a href="modulgen.html" onclick="handleNavigation(this.href, event)" style="text-decoration:none; color:#ffffff;">-Modulos genéricos-</a>
+            <a href="perfdos.html" onclick="handleNavigation(this.href, event)" style="text-decoration:none; color:#ffffff;">-Perfil del Docente-</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <main>
+            <article class="card">
+                <h2 class="post-title">| BACHILLERATO EN INFORMÁTICA</h2>
+                <div class="meta">26 Feb 2026 · Por Brandon Recalde · @AARON´S CODI</div>
+                
+                <p>La Figura Profesional de Informática en la Unidad Educativa Bernardo Valdivieso forma expertos capaces de optimizar sistemas de información y desarrollo web.</p>
+
+                <div class="media">
+                    <video controls>
+                        <source src="videos/Seek & Destroy (Remastered).mp4" type="video/mp4">
+                        Tu navegador no soporta video.
+                    </video>
+                </div>
+                
+                <div id="comments-section" style="margin-top: 40px;">
+                    <h3 style="color: var(--accent);">| Comentarios</h3>
+                    <div class="comment-form-area">
+                        <div class="comment-header">
+                            <img id="comment-user-pic" src="images/porfile/default.jpg" alt="User">
+                            <span id="comment-user-prompt">Escribe algo...</span>
+                        </div>
+                        <textarea id="comment-input" placeholder="¿Qué piensas sobre la informática?"></textarea>
+                        <div class="comment-actions">
+                            <label for="comment-image-upload" style="cursor: pointer; color: var(--accent); font-size: 20px;">
+                                <i class="fa-solid fa-camera"></i>
+                            </label>
+                            <input type="file" id="comment-image-upload" style="display: none;">
+                            <button id="publish-btn" onclick="publishComment()">PUBLICAR</button>
+                        </div>
+                    </div>
+                    <ul id="comment-list" style="padding: 0; list-style: none;"></ul>
+                </div>
+            </article>
+        </main>
+
+        <aside>
+            <div class="author">
+                <img src="b.jpg" alt="Brandon">
+                <div>
+                    <strong>Brandon Recalde</strong>
+                    <small style="color: var(--muted)">Creative Coder</small>
+                </div>
+            </div>
+            <p style="margin-top:15px; color:#ccc; font-size:14px;">Estudiante de Desarrollo Web. Apasionado por la tecnología y el diseño Cyberpunk.</p>
+            <hr style="border: 0; border-top: 1px solid var(--accent); opacity: 0.3; margin: 20px 0;">
+            <strong style="color: var(--accent); font-size: 14px;">DESTACADOS</strong>
+            <div class="media" style="height: 150px;">
+                <iframe src="e.mp4"></iframe>
+            </div>
+        </aside>
+    </section>
+
+    <footer style="margin-top: 60px; padding: 20px; text-align: center; border-top: 1px solid rgba(0,238,255,0.1);">
+        <p style="color: var(--muted); font-size: 12px;">
+            © 2026 UEBV - B.T.I · 
+            <span class="glitch" data-text="DISEÑADO POR @AARON´S CODI">DISEÑADO POR @AARON´S CODI</span> 
+            · LOJA, ECUADOR
+        </p>
+    </footer>
+</div>
+
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+
+    const firebaseConfig = {
+        apiKey: "AIzaSyADPwkUNx1IN3muv3X0-AzNYmZSptqCthM",
+        authDomain: "blog-uebv.firebaseapp.com",
+        projectId: "blog-uebv",
+        storageBucket: "blog-uebv.firebasestorage.app",
+        messagingSenderId: "175704741252",
+        appId: "1:175704741252:web:787c41c4a92b23283739d1"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+
+    onAuthStateChanged(auth, (user) => {
+        if (user) {
+            const userName = user.email.split('@')[0].toUpperCase();
+            document.getElementById('widget-username').innerText = userName;
+            document.getElementById('dropdown-username-full').innerText = userName;
+            document.getElementById('dropdown-email').innerText = user.email;
+            document.getElementById('comment-user-prompt').innerText = `Publicar como ${userName}`;
+        } else {
+            window.location.href = "menúCuen.html";
+        }
+    });
+
+    window.toggleProfileDropdown = (e) => {
+        e.stopPropagation();
+        document.getElementById('profile-dropdown').classList.toggle('open');
+    };
+
+    document.addEventListener('click', (e) => {
+        const dropdown = document.getElementById('profile-dropdown');
+        const widget = document.getElementById('user-widget-container');
+        if (!widget.contains(e.target)) {
+            dropdown.classList.remove('open');
+        }
+    });
+
+    window.logout = async () => { await signOut(auth); window.location.href = "menúCuen.html"; };
+
+    window.publishComment = () => {
+        const text = document.getElementById('comment-input').value;
+        if (!text.trim()) return;
+        const list = document.getElementById('comment-list');
+        const user = auth.currentUser.email.split('@')[0];
+        const li = document.createElement('li');
+        li.className = 'comment-item';
+        li.innerHTML = `
+            <div class="comment-meta">
+                <img src="images/porfile/logo.png">
+                <strong>${user}</strong>
+                <span style="margin-left:10px; opacity:0.5; font-size:11px">Ahora mismo</span>
+            </div>
+            <p style="margin:0;">${text}</p>`;
+        list.prepend(li);
+        document.getElementById('comment-input').value = "";
+    };
+</script>
+</body>
+</html>

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UEBV - Acceso de Usuario</title>
+    <style>
+        :root {
+            --rosa-cerezo: #fdf2f8;    
+            --cyan-claro: #06b6d4;     
+            --gris-oscuro: #1f2937;    
+            --blanco-puro: #ffffff;
+        }
+
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: url('images/1103388.jpg') center/cover no-repeat fixed;
+        }
+
+        .overlay-blur {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            backdrop-filter: blur(10px);
+            z-index: -1;
+        }
+
+        .auth-container {
+            background: rgba(255, 255, 255, 0.4); 
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            border-radius: 20px; 
+            padding: 40px; 
+            width: 360px;
+            text-align: center;
+            box-shadow: 0 8px 32px rgba(253, 242, 248, 0.2);
+            color: var(--gris-oscuro);
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            color: var(--cyan-claro);
+            margin-bottom: 8px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .subtitle {
+            font-size: 12px;
+            margin-bottom: 35px;
+            color: #6b7280; 
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px 15px;
+            background: rgba(255, 255, 255, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+            color: var(--gris-oscuro);
+            font-size: 14px;
+            outline: none;
+            box-sizing: border-box;
+            transition: 0.3s;
+        }
+
+        .input-group input:focus {
+            background: var(--blanco-puro);
+            border-color: var(--cyan-claro);
+            box-shadow: 0 0 10px rgba(6, 182, 212, 0.2);
+        }
+
+        .btn-auth {
+            width: 100%;
+            padding: 12px;
+            background: var(--cyan-claro);
+            color: var(--blanco-puro);
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: 0.3s ease;
+            margin-top: 15px;
+        }
+
+        .btn-auth:hover {
+            background: #0891b2; 
+            box-shadow: 0 4px 15px rgba(6, 182, 212, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .switch-form {
+            margin-top: 25px;
+            font-size: 14px;
+            color: #6b7280;
+        }
+
+        .switch-form a {
+            color: var(--cyan-claro);
+            text-decoration: none;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+    <div class="overlay-blur"></div>
+
+    <div class="auth-container">
+        <div id="login-form">
+            <h2>INICIAR SESIÓN</h2>
+            <p class="subtitle">B.T.I - Bernardo Valdivieso</p>
+            <div class="input-group">
+                <input type="text" id="log-user" placeholder="Nombre de usuario" required>
+            </div>
+            <div class="input-group">
+                <input type="password" id="log-pass" placeholder="Contraseña" required>
+            </div>
+            <button type="button" onclick="login()" class="btn-auth">ENTRAR</button>
+            <p class="switch-form">¿No tienes cuenta? <a onclick="toggleForm()">Regístrate aquí</a></p>
+        </div>
+
+        <div id="register-form" class="hidden">
+            <h2>CREAR CUENTA</h2>
+            <p class="subtitle">Únete a la comunidad B.T.I</p>
+            <div class="input-group">
+                <input type="text" id="reg-nom" placeholder="Nombre completo" required>
+            </div>
+            <div class="input-group">
+                <input type="text" id="reg-user" placeholder="Crea un usuario" required>
+            </div>
+            <div class="input-group">
+                <input type="password" id="reg-pass" placeholder="Contraseña (mín. 6)" required>
+            </div>
+            <button type="button" onclick="registrar()" class="btn-auth">REGISTRARME</button>
+            <p class="switch-form">¿Ya tienes cuenta? <a onclick="toggleForm()">Inicia sesión</a></p>
+        </div>
+    </div>
+
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+
+    const firebaseConfig = {
+        apiKey: "AIzaSyADPwkUNx1IN3muv3X0-AzNYmZSptqCthM",
+        authDomain: "blog-uebv.firebaseapp.com",
+        projectId: "blog-uebv",
+        storageBucket: "blog-uebv.firebasestorage.app",
+        messagingSenderId: "175704741252",
+        appId: "1:175704741252:web:787c41c4a92b23283739d1"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+
+    // Hacer funciones accesibles desde los botones
+    window.toggleForm = () => {
+        document.getElementById('login-form').classList.toggle('hidden');
+        document.getElementById('register-form').classList.toggle('hidden');
+    };
+
+    window.registrar = async () => {
+        const userValue = document.getElementById('reg-user').value.trim().toLowerCase();
+        const nombreValue = document.getElementById('reg-nom').value.trim();
+        const passValue = document.getElementById('reg-pass').value;
+
+        if(userValue === "" || passValue === "" || nombreValue === "") {
+            alert("Por favor, llena todos los campos.");
+            return;
+        }
+
+        const email = userValue + "@uebv.com"; 
+
+        try {
+            await createUserWithEmailAndPassword(auth, email, passValue);
+            alert("¡Registro exitoso! Ya puedes iniciar sesión con tu usuario.");
+            location.reload();
+        } catch (error) {
+            if (error.code === 'auth/weak-password') alert("La clave debe tener al menos 6 caracteres.");
+            else alert("Error: " + error.message);
+        }
+    };
+
+    window.login = async () => {
+        const userValue = document.getElementById('log-user').value.trim().toLowerCase();
+        const passValue = document.getElementById('log-pass').value;
+
+        if(userValue === "" || passValue === "") {
+            alert("Ingresa tu usuario y contraseña.");
+            return;
+        }
+
+        const email = userValue + "@uebv.com"; 
+
+        try {
+            await signInWithEmailAndPassword(auth, email, passValue);
+            window.location.href = "menu.html"; 
+        } catch (error) {
+            alert("Usuario o clave incorrectos. Verifica que sea el usuario (no el nombre real).");
+        }
+    };
+</script>
+</body>
+</html>

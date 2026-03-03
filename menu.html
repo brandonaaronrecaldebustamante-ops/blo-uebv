@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <link rel="icon" href="loguito.ico" type="image/x-icon">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>UEBV-Menú</title>
+    <meta name="description" content="Mini blog profesional con video embebido, diseño responsive y componentes listos para personalizar.">
+    <style>
+.glitch {
+    position: relative;
+    display: inline-block;
+    color: #ffffff; 
+    font-weight: bold;
+    cursor: crosshair;
+    text-decoration: none;
+    transition: color 0.5s ease; 
+}
+
+.glitch:hover {
+    color: #00eeff;
+    animation: glitch-skew 3s ease-in-out forwards;
+}
+
+.glitch::before,
+.glitch::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: none;
+}
+
+.glitch:hover::before {
+    display: block;
+    left: 2px;
+    text-shadow: -2px 0 #ff00c1;
+    clip: rect(44px, 450px, 56px, 0);
+    animation: glitch-anim 3s infinite linear alternate-reverse;
+}
+
+.glitch:hover::after {
+    display: block;
+    left: -2px;
+    text-shadow: -2px 0 #00fff9;
+    clip: rect(44px, 450px, 56px, 0);
+    animation: glitch-anim2 3s infinite linear alternate-reverse;
+}
+
+@keyframes glitch-anim {
+    0% { clip: rect(31px, 9999px, 94px, 0); }
+    20% { clip: rect(62px, 9999px, 42px, 0); }
+    40% { clip: rect(16px, 9999px, 78px, 0); }
+    60% { clip: rect(1px, 9999px, 13px, 0); }
+    80% { clip: rect(53px, 9999px, 86px, 0); }
+    100% { clip: rect(91px, 9999px, 98px, 0); }
+}
+
+@keyframes glitch-anim2 {
+    0% { clip: rect(65px, 9999px, 100px, 0); }
+    20% { clip: rect(30px, 9999px, 55px, 0); }
+    40% { clip: rect(12px, 9999px, 82px, 0); }
+    60% { clip: rect(76px, 9999px, 92px, 0); }
+    80% { clip: rect(43px, 9999px, 15px, 0); }
+    100% { clip: rect(2px, 9999px, 40px, 0); }
+}
+
+@keyframes glitch-skew {
+    0% { transform: skew(0deg); }
+    10% { transform: skew(10deg); }
+    20% { transform: skew(-10deg); }
+    30% { transform: skew(5deg); }
+    40% { transform: skew(-5deg); }
+    50% { transform: skew(2deg); }
+    100% { transform: skew(0deg); } 
+}
+.user-profile-widget {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+}
+.user-profile-circle {
+    display: flex;
+    align-items: center;
+    padding: 8px 15px 8px 8px;
+    background: #000000a0;
+    backdrop-filter: blur(5px);
+    border-radius: 30px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    cursor: pointer;
+    transition: background 0.3s;
+}
+.user-profile-circle:hover {
+    background: #550206b2; 
+}
+.user-profile-circle img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-right: 10px;
+    border: 2px solid white;
+}
+.user-profile-circle span {
+    color: white;
+    font-weight: 600;
+    font-size: 14px;
+}
+.profile-dropdown {
+    position: absolute;
+    top: 60px; 
+    right: 0;
+    width: 250px;
+    background: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+    padding: 15px;
+    display: none; 
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    color: #111;
+}
+.profile-dropdown.open {
+    display: flex;
+}
+.profile-dropdown h4 {
+    margin: 5px 0 10px;
+    color: #0ea5a4;
+}
+.profile-dropdown p {
+    margin: 5px 0;
+    font-size: 13px;
+    color: #555;
+}
+.profile-dropdown button {
+    margin-top: 15px;
+    padding: 8px 15px;
+    background: #ff000d;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+.profile-dropdown button:hover {
+    background: #0b0b7c;
+}
+        :root{--bg:#f6f7fb;--card:#ffffff;--muted:#ffffff;--accent:#ac1414;--shadow:0 6px 18px rgba(12,15,20,0.06);font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial}
+        *{box-sizing:border-box}
+        body{margin:0;background:var(--bg);color:#00eeff;line-height:1.5}
+        .container{max-width:980px;margin:36px auto;padding:24px}
+        header{gap:18px;align-items:center;margin-bottom:22px; display:flex; flex-direction:column; align-items:center;} 
+        .logo{display:flex;flex-direction:column; text-align: center;}
+        .logo h1{margin:0;font-size:20px;letter-spacing:-0.2px}
+        .logo p{margin:0;color:var(--muted);font-size:13px}
+        nav{margin-left:auto}
+        nav a{margin-left:14px;text-decoration:none;color:var(--muted);font-weight:600;font-size:14px}
+        .hero{display:grid;grid-template-columns:1fr 320px;gap:20px;align-items:start}
+        .card{background:var(--card);border-radius:12px;padding:18px;box-shadow:var(--shadow)}
+        .post-title{font-size:20px;margin:0 0 6px}
+        .meta{color:var(--muted);font-size:13px;margin-bottom:12px}
+        .excerpt{color:#273043}
+        .media{margin-top:12px;border-radius:10px;overflow:hidden;background:#ff0000}
+        .media video{width:100%;height:auto;display:block}
+        .media iframe{width:100%;height:100%;min-height:220px;border:0}
+        aside .author{display:flex;gap:12px;align-items:center}
+        .avatar{width:56px;height:56px;border-radius:10px;background:linear-gradient(135deg,#06b6d4,#7c3aed);display:flex;align-items:center;justify-content:center;color:white;font-weight:700}
+        .author small{display:block;color:var(--muted)}
+        .posts{margin-top:18px;display:grid;gap:12px}
+        .post-row{display:flex;gap:12px;align-items:flex-start}
+        .post-row img{width:120px;height:78px;object-fit:cover;border-radius:8px}
+        footer{margin-top:28px;color:var(--muted);font-size:13px;text-align:center}
+        @media (max-width:880px){
+          .hero{grid-template-columns:1fr;}
+          nav{display:none}
+        }
+
+.seccion-final {
+    text-align: center;
+    margin: 20px 0; 
+}
+
+.texto-clic {
+    font-size: 11px; 
+    color: #ffffff;  
+    cursor: pointer;
+    text-decoration: underline;
+    list-style: none; 
+    transition: color 0.3s ease;
+}
+
+.texto-clic:hover {
+    color: #00eeff;
+}
+
+.texto-clic::-webkit-details-marker {
+    display: none;
+}
+
+.cuadro-desplegable {
+    background: rgba(0, 26, 98, 0.9); 
+    backdrop-filter: blur(8px); 
+    border: 1px solid #00eeff;
+    padding: 15px;
+    margin: 10px auto;
+    width: 280px; 
+    border-radius: 12px;
+    box-shadow: 0 0 15px rgba(0, 238, 255, 0.5); 
+    text-align: center;
+    animation: desplegar 0.4s ease-out;
+}
+
+@keyframes desplegar {
+    from {
+        opacity: 0;
+        transform: translateY(-10px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.titulo-mini {
+    font-size: 10px;
+    color: #00eeff; 
+    margin: 0 0 10px 0;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.fila-botones {
+    display: flex;
+    flex-direction: column; 
+    gap: 6px; 
+    margin-bottom: 12px;
+}
+
+.btn-estetico {
+    text-decoration: none;
+    color: #ffffff; 
+    border: 1px solid rgba(0, 238, 255, 0.7); 
+    background: transparent;
+    padding: 6px 12px; 
+    font-size: 11px;
+    font-weight: 500;
+    border-radius: 6px;
+    display: inline-block;
+    width: fit-content; 
+    margin: 0 auto; 
+    
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); 
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-estetico:hover {
+    background: #00eeff; 
+    color: #001a62;    
+    box-shadow: 0 0 12px rgba(0, 238, 255, 0.8); 
+    transform: translateY(-2px) scale(1.05); 
+}
+
+.linea-azul {
+    border: 0;
+    border-top: 1px solid rgba(0, 238, 255, 0.4);
+    margin: 12px 0;
+}
+
+.info-legal {
+    font-size: 10px;
+    color: #ffffff; 
+    line-height: 1.4;
+}
+
+.link-licencia {
+    color: #00eeff; 
+    text-decoration: underline;
+    font-weight: 600;
+}
+
+.link-licencia:hover {
+    color: #ffffff;
+}
+/* --- ARREGLO RADICAL PARA EL MENÚ EN MÓVIL --- */
+
+@media (max-width: 768px) {
+    .menu-container, nav, .menu-links, [style*="display: flex"] {
+        display: flex !important;
+        flex-direction: column !important; 
+        align-items: center !important;
+        gap: 12px !important;
+        width: 100% !important;
+        background: transparent !important;
+    }
+
+    .menu-container a, nav a, .menu-links a {
+        display: block !important;
+        width: 85% !important; 
+        padding: 15px 10px !important;
+        margin: 5px 0 !important;
+        text-align: center !important;
+        background: rgba(0, 238, 255, 0.15) !important;
+        border: 1px solid var(--accent) !important;
+        border-radius: 8px !important;
+        color: white !important;
+        text-decoration: none !important;
+        font-size: 14px !important;
+        font-weight: bold !important;
+        box-shadow: 0 0 10px rgba(0, 238, 255, 0.3) !important;
+    }
+
+    .separator, span {
+        display: none !important;
+    }
+
+    h1, h2 {
+        font-size: 1.1rem !important;
+        text-align: center !important;
+        padding: 0 10px !important;
+    }
+}:root {
+
+    --accent: #00eeff; 
+    --accent-glow: rgba(0, 238, 255, 0.4);
+    --bg-glass: rgba(0, 0, 0, 0.75);
+    --muted: #b199a2;
+}
+    </style>
+</head>
+<body style="background:url('images/5319.jpg') center/cover no-repeat fixed; backdrop-filter:blur(6px);">
+    <div class="container">
+        <header style="background:#001a62b2;padding:18px;border-radius:14px;box-shadow:0 4px 12px rgba(0,0,0,0.1);backdrop-filter:blur(8px);margin-bottom:24px; text-align: center;">
+            <div class="logo">
+                <h1>UNIDAD EDUCATIVA BERNARDO VALDIVIESO</h1>
+                <p>· BACHILLERATO TÉCTICO EN INFORMATICA - SECCIÓN VESPERTINA ·</p>
+                <p>Bienvenido a mi blog · Sección: Vespertina · Año lectivo 2025/2026.</p>
+            </div>
+            </header>
+
+        <nav style="background:#3654ffa3; backdrop-filter:blur(6px); padding:12px 18px; border-radius:12px; box-shadow:0 4px 12px rgba(0, 37, 97, 0.677); margin-bottom:20px; display:flex; gap:18px; justify-content:center; font-weight:600;">
+            <a href="inicio.html" onclick="handleNavigation(this.href, event)" style="text-decoration:none; color:#ffffff;">-Página principal-</a>
+            <a href="plandstudio.html" onclick="handleNavigation(this.href, event)" style="text-decoration:none; color:#ffffff;">-Plan de estudio-</a>
+            <a href="modulgen.html" onclick="handleNavigation(this.href, event)" style="text-decoration:none; color:#ffffff;">-Modulos genéricos-</a>
+            <a href="perfdos.html" onclick="handleNavigation(this.href, event)" style="text-decoration:none; color:#ffffff;">-Perfil del Docente-</a>
+            <a href="#" onclick="cerrarSesion()" style="text-decoration:none; color:#ffffff;">-Cerrar Sesión-</a>        </nav>
+        <div class="seccion-final">
+    <details>
+        <summary class="texto-clic">CRÉDITOS Y LICENCIAS</summary>
+        <div class="cuadro-desplegable">
+            <p class="titulo-mini">DESARROLLADO POR:</p>
+            <div class="fila-botones">
+                <a href="https://www.instagram.com/the_cursed_programmer90" target="_blank" class="btn-estetico">@AARON´S CODI</a>
+            </div>
+            
+            <p class="titulo-mini">MÁS INFORMACIÓN:</p>
+            <div class="fila-botones">
+                <a href="https://www.instagram.com/ma_userpunk" target="_blank" class="btn-estetico">@ma_userpun</a>
+            </div>
+            
+            <div class="info-legal">
+                <hr class="linea-azul">
+                <p>
+                   | Código y diseño bajo licencia 
+                    <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.es" target="_blank" class="link-licencia">
+                        CC BY-NC-ND 4.0
+                    </a>.
+                </p>
+                <p style="margin-top: 4px; font-size: 9px; opacity: 0.8;">. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .</p>
+            </div>
+        </div>
+    </details>
+<div class="odisea">
+    <footer>
+        © 2026 UEBV - B.T.I - Sección Vespertina · 
+<span class="glitch" data-text="Diseñado por @AARON´S CODI">Diseñado por @AARON´S CODI</span>        · 2do de BACHILLERATO. ·
+    </footer>
+</div>
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+  import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyADPwkUNx1IN3muv3X0-AzNYmZSptqCthM",
+    authDomain: "blog-uebv.firebaseapp.com",
+    projectId: "blog-uebv",
+    storageBucket: "blog-uebv.firebasestorage.app",
+    messagingSenderId: "175704741252",
+    appId: "1:175704741252:web:787c41c4a92b23283739d1"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+
+  onAuthStateChanged(auth, (user) => {
+    if (user) {
+      const nombreUsuario = user.email.split('@')[0].toUpperCase();
+      document.getElementById('nombre-perfil').innerText = nombreUsuario;
+      document.getElementById('email-display').innerText = user.email;
+    } else {
+      window.location.href = "index.html"; 
+    }
+  });
+
+  window.cerrarSesion = async () => {
+    try {
+      await signOut(auth);
+      window.location.href = "index.html";
+    } catch (error) { console.error("Error al salir:", error); }
+  };
+
+  window.toggleDropdown = () => {
+    document.getElementById("myDropdown").classList.toggle("open");
+  };
+</script>
+</body>
+</html>
